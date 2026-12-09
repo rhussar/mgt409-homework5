@@ -6,7 +6,7 @@ Five AI agents help run a fictional shop. They coordinate customer requests, inv
 
 ## Get started
 
-**[Download the demo reports](https://github.com/rhussar/mgt409-homework5/archive/refs/heads/codex/homework5.zip)**
+[![Download demo reports](docs/media/get-started.svg)](https://github.com/rhussar/mgt409-homework5/archive/refs/heads/codex/homework5.zip)
 
 Unzip the download and open `output/desk_tickets.html` in your browser. You can trace each ticket through the team and see how approved payments affect the cash balance. Open `output/resolved_board.html` for the finished dashboard. The reports need no API key.
 
@@ -113,9 +113,14 @@ Review the prompt log, reflection, screenshots and cash reconciliation before pu
 
 ## Use a coding agent
 
+<details>
+<summary><strong>Show the setup prompt</strong></summary>
+
 ```text
 Set up https://github.com/rhussar/mgt409-homework5 in a fresh local clone.
 Run the MCP smoke test with the bundled database, then start the API and dashboard.
 Show me the ticket list and where a person reviews approvals.
 Ask me to enter my own Portkey key if I want to run the model-powered tickets.
 ```
+
+</details>
