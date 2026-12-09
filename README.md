@@ -27,6 +27,16 @@ The local React dashboard talks to FastAPI. Five PydanticAI agents use FastMCP t
 
 An error or interruption leaves the real audit trail intact. Continue the unresolved ticket after fixing the cause, or reset for a new full run. No mock agent results replace failed model calls. The working database and evidence files are included for grading; `.venv`, `node_modules`, secrets and local runtime state are excluded.
 
+## Copy a prompt for your coding agent
+
+```text
+Set up https://github.com/rhussar/mgt409-homework5 in a fresh
+local clone. Run the MCP smoke test with the bundled database,
+then start the API and dashboard. Show me the ticket list and
+where a person reviews approvals. Ask me to enter my own Portkey
+key if I want to run the model-powered tickets.
+```
+
 ## Run locally
 
 You’ll need **Python 3.12+** and **Node.js 20.19+** (or 22.12+). Clone the repo and set up the backend:
@@ -110,17 +120,3 @@ Review the prompt log, reflection, screenshots and cash reconciliation before pu
 - [PydanticAI multi-agent applications](https://pydantic.dev/docs/ai/guides/multi-agent-applications/)
 - [FastMCP client](https://gofastmcp.com/clients/client)
 - [Codex MCP configuration](https://developers.openai.com/codex/mcp)
-
-## Use a coding agent
-
-<details>
-<summary><strong>Show the setup prompt</strong></summary>
-
-```text
-Set up https://github.com/rhussar/mgt409-homework5 in a fresh local clone.
-Run the MCP smoke test with the bundled database, then start the API and dashboard.
-Show me the ticket list and where a person reviews approvals.
-Ask me to enter my own Portkey key if I want to run the model-powered tickets.
-```
-
-</details>
