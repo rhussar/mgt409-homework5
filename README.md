@@ -1,16 +1,33 @@
-# Campus Customs Multi-Agent Operations — Homework 5
+# Campus Customs Operations Desk
 
-Repository: [https://github.com/rhussar/mgt409-homework5](https://github.com/rhussar/mgt409-homework5)
+Five AI agents help run a fictional shop. They coordinate customer requests, inventory, and cash, while a person approves payments.
 
-A local shop operations desk with five PydanticAI agents, a FastMCP shop-tools server, a FastAPI backend, and a React + Vite + TypeScript dashboard. Every agent uses **gpt-6-luna through Portkey**. All runtime shop reads and writes go through MCP; SQLite access is confined to the MCP server, documentation generation and isolated verification tests.
+![The Campus Customs operations dashboard showing cash, agent roles, and resolved tickets.](docs/media/operations-desk.webp)
 
 ## Get started
 
-### Try it
+**[Download the demo reports](https://github.com/rhussar/mgt409-homework5/archive/refs/heads/codex/homework5.zip)**
 
-Download the repository with **Code → Download ZIP**, extract it, and open `output/desk_tickets.html` in your browser. The report shows recorded ticket runs and their cash reconciliation. Open `output/resolved_board.html` to see the final board. These reports take no account or API key.
+Unzip the download and open `output/desk_tickets.html` in your browser. You can trace each ticket through the team and see how approved payments affect the cash balance. Open `output/resolved_board.html` for the finished dashboard. The reports need no API key.
 
-### Run locally
+## How it works
+
+The local React dashboard talks to FastAPI. Five PydanticAI agents use FastMCP tools to read and update the shop’s SQLite data. Model-powered tickets use Portkey. See the [harness notes](output/harness.md) for the agent roles and approval rules.
+
+## Run the three tickets
+
+1. Use **Reset desk** before a full run. This restores the working copy and starts a fresh evidence session. It preserves the complete audit history and Expected plans.
+2. Note the starting checking balance. Run each ticket from the board. Fixed obligations deserve priority; the supplied data has $2,400 rent and an $840 vendor invoice competing with purchases for $3,400 cash.
+3. When a gold approval card appears, review the amount and projected balance. A human approves or declines. Preparation does not pay; only the human route can execute. The approver name is self-attested for this local simulation.
+4. After the decision, click **Continue ticket**. Agents read persisted state, finish the appropriate draft/decision and close the operational task. A closed task does not mean stock arrived or a customer accepted an offer.
+5. Review Team summary and Customer draft. Drafts are never sent, no vendor is contacted, and no customer revenue is credited.
+6. Use **Export evidence**. The backend also refreshes reports automatically after each run and human decision.
+
+`output/desk_tickets.html` opens directly in a browser and compares the original Expected plan with actual recorded delegations and tools. Its Cash tab reconciles every approved payment to checking. Its Reflection tab evaluates all three recorded ticket runs, including the corrections found during verification. `output/resolved_tickets.json` includes final statuses, outcomes, individual contributions and human decisions. `output/resolved_board.html` holds the final board screenshots when the recorded run is complete.
+
+An error or interruption leaves the real audit trail intact. Continue the unresolved ticket after fixing the cause, or reset for a new full run. No mock agent results replace failed model calls. The working database and evidence files are included for grading; `.venv`, `node_modules`, secrets and local runtime state are excluded.
+
+## Run locally
 
 You’ll need **Python 3.12+** and **Node.js 20.19+** (or 22.12+). Clone the repo and set up the backend:
 
@@ -45,16 +62,7 @@ npm run dev
 
 Open `http://127.0.0.1:5173/`. The board calls `http://localhost:8000`; CORS accepts the localhost and 127.0.0.1 Vite origins on port 5173. Both development servers should remain bound to the local machine. This is a single-operator homework app, not a production authentication system.
 
-### Use a coding agent
-
-```text
-Set up https://github.com/rhussar/mgt409-homework5 in a fresh local clone.
-Run the MCP smoke test with the bundled database, then start the API and dashboard.
-Show me the ticket list and where a person reviews approvals.
-Ask me to enter my own Portkey key if I want to run the model-powered tickets.
-```
-
-## MCP connection and smoke test
+### MCP connection and smoke test
 
 The server speaks stdio:
 
@@ -72,20 +80,7 @@ python scripts/mcp_smoke.py
 
 It starts a subprocess over real MCP stdio, invokes the three original tools and checks returned values against the database. Evidence is written to `output/mcp_smoke.json`. This evidence identifies programmatic MCP calls honestly; it does not pretend that a screenshot or native-tool transcript was captured.
 
-## Run the three tickets
-
-1. Use **Reset desk** before a full run. This restores the working copy and starts a fresh evidence session. It preserves the complete audit history and Expected plans.
-2. Note the starting checking balance. Run each ticket from the board. Fixed obligations deserve priority; the supplied data has $2,400 rent and an $840 vendor invoice competing with purchases for $3,400 cash.
-3. When a gold approval card appears, review the amount and projected balance. A human approves or declines. Preparation does not pay; only the human route can execute. The approver name is self-attested for this local simulation.
-4. After the decision, click **Continue ticket**. Agents read persisted state, finish the appropriate draft/decision and close the operational task. A closed task does not mean stock arrived or a customer accepted an offer.
-5. Review Team summary and Customer draft. Drafts are never sent, no vendor is contacted, and no customer revenue is credited.
-6. Use **Export evidence**. The backend also refreshes reports automatically after each run and human decision.
-
-`output/desk_tickets.html` opens directly in a browser and compares the original Expected plan with actual recorded delegations and tools. Its Cash tab reconciles every approved payment to checking. Its Reflection tab evaluates all three recorded ticket runs, including the corrections found during verification. `output/resolved_tickets.json` includes final statuses, outcomes, individual contributions and human decisions. `output/resolved_board.html` holds the final board screenshots when the recorded run is complete.
-
-An error or interruption leaves the real audit trail intact. Continue the unresolved ticket after fixing the cause, or reset for a new full run. No mock agent results replace failed model calls. The working database and evidence files are included for grading; `.venv`, `node_modules`, secrets and local runtime state are excluded.
-
-## Reset the sample database
+### Reset the sample database
 
 The supplied `data/campus_customs.db` is the original. The working file is `data/campus_customs_new.db`. To start completely fresh with servers stopped:
 
@@ -115,3 +110,12 @@ Review the prompt log, reflection, screenshots and cash reconciliation before pu
 - [PydanticAI multi-agent applications](https://pydantic.dev/docs/ai/guides/multi-agent-applications/)
 - [FastMCP client](https://gofastmcp.com/clients/client)
 - [Codex MCP configuration](https://developers.openai.com/codex/mcp)
+
+## Use a coding agent
+
+```text
+Set up https://github.com/rhussar/mgt409-homework5 in a fresh local clone.
+Run the MCP smoke test with the bundled database, then start the API and dashboard.
+Show me the ticket list and where a person reviews approvals.
+Ask me to enter my own Portkey key if I want to run the model-powered tickets.
+```
